@@ -1,0 +1,13 @@
+__pycache__
+*.npy
+race.py
+
+# Metrics and visualization files
+metrics/
+demo_metrics/
+reports/
+*.json
+*.png
+*.txt
+*.log
+*.csv
