@@ -1,20 +1,24 @@
 import pygame
 import math
 
-screen_width = 1500
-screen_height = 800
-check_point = ((1200, 660), (1250, 120), (190, 200), (1030, 270), (250, 475), (650, 690))
+# Map stretched by 10% - making tracks wider
+screen_width = 1650  # 1500 * 1.1
+screen_height = 880  # 800 * 1.1
+# Checkpoints adjusted for 10% larger map
+check_point = ((1320, 726), (1375, 132), (209, 220), (1133, 297), (275, 522), (715, 759))
 
 class Car:
     def __init__(self, car_file, map_file, pos):
         self.surface = pygame.image.load(car_file)
         self.map = pygame.image.load(map_file)
-        self.surface = pygame.transform.scale(self.surface, (100, 100))
+        # Car size reduced by 15%: 100 * 0.85 = 85
+        self.surface = pygame.transform.scale(self.surface, (85, 85))
         self.rotate_surface = self.surface
         self.pos = pos
         self.angle = 0
         self.speed = 0
-        self.center = [self.pos[0] + 50, self.pos[1] + 50]
+        # Center adjusted for smaller car (85/2 = 42.5, rounded to 43)
+        self.center = [self.pos[0] + 43, self.pos[1] + 43]
         self.radars = []
         self.radars_for_draw = []
         self.is_alive = True
@@ -107,22 +111,24 @@ class Car:
         #check position
         self.rotate_surface = rot_center(self.surface, self.angle)
         self.pos[0] += math.cos(math.radians(360 - self.angle)) * self.speed
+        # Boundary adjusted for smaller car (85 + margin)
         if self.pos[0] < 20:
             self.pos[0] = 20
-        elif self.pos[0] > screen_width - 120:
-            self.pos[0] = screen_width - 120
+        elif self.pos[0] > screen_width - 105:  # 85 + 20 margin
+            self.pos[0] = screen_width - 105
 
         self.distance += self.speed
         self.time_spent += 1
         self.pos[1] += math.sin(math.radians(360 - self.angle)) * self.speed
+        # Boundary adjusted for smaller car (85 + margin)
         if self.pos[1] < 20:
             self.pos[1] = 20
-        elif self.pos[1] > screen_height - 120:
-            self.pos[1] = screen_height - 120
+        elif self.pos[1] > screen_height - 105:  # 85 + 20 margin
+            self.pos[1] = screen_height - 105
 
-        # caculate 4 collision points
-        self.center = [int(self.pos[0]) + 50, int(self.pos[1]) + 50]
-        len = 40
+        # Calculate 4 collision points - adjusted for smaller car
+        self.center = [int(self.pos[0]) + 43, int(self.pos[1]) + 43]  # Center of 85x85 car
+        len = 34  # Collision radius reduced by 15%: 40 * 0.85 = 34
         left_top = [self.center[0] + math.cos(math.radians(360 - (self.angle + 30))) * len, self.center[1] + math.sin(math.radians(360 - (self.angle + 30))) * len]
         right_top = [self.center[0] + math.cos(math.radians(360 - (self.angle + 150))) * len, self.center[1] + math.sin(math.radians(360 - (self.angle + 150))) * len]
         left_bottom = [self.center[0] + math.cos(math.radians(360 - (self.angle + 210))) * len, self.center[1] + math.sin(math.radians(360 - (self.angle + 210))) * len]
@@ -135,8 +141,8 @@ class PyRace2D:
         self.screen = pygame.display.set_mode((screen_width, screen_height))
         self.clock = pygame.time.Clock()
         self.font = pygame.font.SysFont("Arial", 30)
-        # Original position for map.png: [700, 650]
-        self.car = Car('car.png', 'map.png', [700, 650])  # Adjusted position for map.png
+        # Starting position adjusted for 10% larger map
+        self.car = Car('car.png', 'map.png', [770, 715])  # 700*1.1=770, 650*1.1=715
         self.game_speed = 60
         self.is_render = is_render
         self.mode = 0

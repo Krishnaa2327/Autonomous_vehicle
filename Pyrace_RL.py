@@ -25,9 +25,8 @@ def simulate():
     metrics_tracker = MetricsTracker(save_dir='metrics', window_size=100)
     visualizer = RealTimeVisualizer(metrics_tracker, update_interval=2000)  # Update every 2 seconds
     
-    # Start visualization in a separate thread
-    viz_thread = threading.Thread(target=visualizer.start_animation, daemon=True)
-    viz_thread.start()
+    # Note: Visualization will be available but not auto-started due to threading issues
+    # You can manually start it by calling visualizer.start_animation() if needed
     
     env.set_view(True)
     for episode in range(NUM_EPISODES):
@@ -82,9 +81,9 @@ def simulate():
             env.render()
             if done or t >= MAX_T - 1:
                 # Determine done reason and track metrics
-                done_reason = 'goal' if env.car.goal else ('collision' if not env.car.is_alive else 'timeout')
-                checkpoints_reached = env.car.current_check
-                distance_traveled = env.car.distance
+                done_reason = 'goal' if env.pyrace.car.goal else ('collision' if not env.pyrace.car.is_alive else 'timeout')
+                checkpoints_reached = env.pyrace.car.current_check
+                distance_traveled = env.pyrace.car.distance
                 
                 metrics_tracker.end_episode(
                     done_reason=done_reason,
